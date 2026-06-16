@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infotec</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --laranja:#FF8C1A;
+    --azul:#4D97FF;
+    --azul-escuro:#3373CC;
+    --branco:#FFFFFF;
+    --cinza-texto:#575E75;
+    --cinza-fundo:#F4F4F4;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--cinza-fundo);
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:999;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px 80px;
+
+    background:var(--laranja);
+
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.logo{
+    color:var(--branco);
+    font-size:2.2rem;
+    font-weight:800;
+}
+
+.menu{
+    display:flex;
+    gap:35px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    position:relative;
+}
+
+.menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:white;
+    transition:.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+
+.hero{
+    max-width:1300px;
+    margin:auto;
+
+    padding:100px 40px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:80px;
+}
+
+.hero-text{
+    flex:1;
+    animation:slideLeft 1s ease;
+}
+
+.hero-text h1{
+    font-size:5rem;
+    color:var(--laranja);
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    color:var(--cinza-texto);
+    line-height:1.9;
+    margin-bottom:15px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    margin-top:25px;
+
+    padding:16px 40px;
+
+    border-radius:15px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:600;
+
+    background:linear-gradient(
+        135deg,
+        var(--azul),
+        var(--azul-escuro)
+    );
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+.hero-image{
+    flex:1;
+    text-align:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:500px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.1);
+
+    animation:flutuar 4s ease-in-out infinite;
+}
+
+/* TITULO */
+
+.section-title{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.section-title h2{
+    font-size:5rem;
+    color:var(--laranja);
+}
+
+.section-title p{
+    color:var(--cinza-texto);
+}
+
+/* CARDS */
+
+.games{
+    max-width:1300px;
+    margin:auto;
+
+    padding:40px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+}
+
+.card{
+    background:white;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    border-top:5px solid var(--laranja);
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:
+    translateY(-10px)
+    scale(1.02);
+
+    box-shadow:
+    0 20px 40px rgba(255,140,26,.2);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+    color:var(--laranja);
+}
+
+.card-content p{
+    color:var(--cinza-texto);
+    margin-bottom:15px;
+}
+
+.card-content a{
+    display:inline-block;
+
+    background:var(--azul);
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 25px;
+
+    border-radius:10px;
+}
+
+.card-content a:hover{
+    background:var(--azul-escuro);
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:80px;
+    background:#1f2937;
+    color:white;
+    padding:60px 40px 20px;
+}
+
+.footer-container{
+    max-width:1300px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:40px;
+}
+
+.footer-logo h2{
+    color:var(--laranja);
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.footer-logo p{
+    color:#d1d5db;
+    line-height:1.7;
+}
+
+.footer-links h3,
+.footer-contato h3{
+    color:white;
+    margin-bottom:15px;
+}
+
+.footer-links{
+    display:flex;
+    flex-direction:column;
+}
+
+.footer-links a{
+    color:#d1d5db;
+    text-decoration:none;
+    margin-bottom:10px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:var(--laranja);
+    transform:translateX(5px);
+}
+
+.footer-contato p{
+    color:#d1d5db;
+    margin-bottom:10px;
+}
+
+.footer-bottom{
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+    text-align:center;
+    color:#9ca3af;
+}
+
+@keyframes slideLeft{
+    from{
+        opacity:0;
+        transform:translateX(-80px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes flutuar{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+header{
+    flex-direction:column;
+    gap:15px;
+    padding:20px;
+}
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text h1{
+    font-size:3rem;
+}
+
+.section-title h2{
+    font-size:3rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo">Infotec.</div>
+
+<nav class="menu">
+<a href="#jogos">🎮 Jogos</a>
+<a href="#contato">📞 Contato</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>Guitar Hero</h1>
+
+<p>
+Projeto criado no Scratch inspirado no famoso Guitar Hero.
+Desenvolvido pelos alunos do curso de Informática.
+</p>
+
+<p>
+Utilize o Makey Makey ou o teclado para jogar.
+</p>
+
+<a href="https://scratch.mit.edu/projects/745861471/fullscreen/" class="btn">
+Jogar →
+</a>
+
+</div>
+
+<div class="hero-image">
+<img src="C:\Users\Luiz.silva1\Desktop\67\Guitar hero.png" alt="Projeto">
+</div>
+
+</section>
+
+<section class="section-title">
+
+<h2>Scratch</h2>
+
+<p>
+Projetos desenvolvidos pelos alunos.
+</p>
+
+</section>
+
+<section class="games" id="jogos">
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\Pokemon.png">
+<div class="card-content">
+<h3>Pokemon infinite Fusion</h3>
+<a href="https://scratch.mit.edu/projects/1070193438/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\Batman.png">
+<div class="card-content">
+<h3>Batman Joker's Maze</h3>
+<a href="https://scratch.mit.edu/projects/1066982033/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Downloads\Fogoagua (1).png">
+<div class="card-content">
+<h3>Sonic e Mario</h3>
+<a href="https://scratch.mit.edu/projects/1070685533/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\Sponja.png">
+<div class="card-content">
+<h3>SponjeBob</h3>
+<a href="https://scratch.mit.edu/projects/1073877425/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\Angry.png">
+<div class="card-content">
+<h3>Angry Birds</h3>
+<a href="https://scratch.mit.edu/projects/1064392867/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\Getto.png">
+<div class="card-content">
+<h3>Getto</h3>
+<a href="https://scratch.mit.edu/projects/1070293458/fullscreen/">Jogar</a>
+</div>
+</div>
+
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\Dark.png">
+<div class="card-content">
+<h3>Dark</h3>
+<a href="https://scratch.mit.edu/projects/1073390686/fullscreen/">Jogar</a>
+</div>
+</div>
+
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\Tetris.png">
+<div class="card-content">
+<h3>Tetris</h3>
+<a href="https://scratch.mit.edu/projects/1071804496/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\minecraft.png">
+<div class="card-content">
+<h3>Minecraft 2D</h3>
+<a href="https://scratch.mit.edu/projects/1066994031/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\mortal.png">
+<div class="card-content">
+<h3>Mortal Kombat</h3>
+<a href="https://scratch.mit.edu/projects/1070549007/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\water.png">
+<div class="card-content">
+<h3>Water Sort</h3>
+<a href="https://scratch.mit.edu/projects/1067484457/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\sumbis.png">
+<div class="card-content">
+<h3>Water Sort</h3>
+<a href="https://scratch.mit.edu/projects/1067544239/fullscreen/">Jogar</a>
+</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\Luiz.silva1\Desktop\67\sonico.png">
+<div class="card-content">
+<h3>Sonic 2D</h3>
+<a href="https://scratch.mit.edu/projects/1067830709/fullscreen/">Jogar</a>
+</div>
+</div>
+
+</section>
+
+<footer id="contato" class="footer">
+<footer id="contato" class="footer">
+    
+    <div class="footer-container">
+
+        <div class="footer-logo">
+            <h2>Infotec</h2>
+            <p>Projetos desenvolvidos pelos alunos do curso de Informática.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Links Rápidos</h3>
+            <a href="#">Início</a>
+            <a href="#jogos">Jogos</a>
+            <a href="https://www.instagram.com/etecdarcypereira/">Contato</a>
+            <img src="C:\Users\Luiz.silva1\Downloads\transferir (1).png" width="650">
+        </div>
+
+        <div class="footer-contato">
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Infotec - Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>
+</script>
